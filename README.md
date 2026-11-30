@@ -29,6 +29,19 @@ credentials and secrets, for example by placing the server behind a TLS-enabled
 reverse proxy. Restrict access to the private repository and the server; a
 private repository is not a dedicated secrets manager.
 
+## Docker
+
+Build and run the server with Docker:
+
+```sh
+docker build -t config-server .
+docker run --rm -p 8888:8888 --env-file .env config-server
+```
+
+The `.env` file passed to Docker must contain the six server variables listed
+above. It is not included in the image. Keep the file private and use a secret
+manager for deployed environments.
+
 ## Application settings
 
 In the configured private Git repository, create `worker-02-dev.yml` on
